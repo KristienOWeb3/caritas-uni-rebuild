@@ -310,6 +310,10 @@ button {
   background: var(--gray-800);
 }
 
+.hamburger.active {
+  display: none;
+}
+
 .hamburger.active .hamburger__line:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
 }
