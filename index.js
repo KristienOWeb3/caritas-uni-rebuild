@@ -31,6 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     hamburger.addEventListener('click', toggleMobileNav);
 
+    // Close button inside mobile nav
+    const mobileNavClose = document.getElementById('mobileNavClose');
+    if (mobileNavClose) {
+        mobileNavClose.addEventListener('click', toggleMobileNav);
+    }
+
     // Close mobile nav on link click
     mobileLinks.forEach(link => {
         link.addEventListener('click', () => {

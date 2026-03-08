@@ -359,6 +359,28 @@ button {
   margin-top: 1rem;
 }
 
+/* --- Mobile Nav Close Button --- */
+.mobile-nav__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-800);
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.mobile-nav__close:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
 /* ============================================
    HERO SECTION
    ============================================ */
@@ -1869,4 +1891,192 @@ button {
   border-radius: 50%;
   background: var(--red);
   flex-shrink: 0;
+}
+
+/* ============================================
+   DEPARTMENTS PAGE
+   ============================================ */
+.dept-section {
+  padding: var(--space-4xl) 0;
+  position: relative;
+}
+
+.dept-section--gray {
+  background: var(--light-gray);
+}
+
+.dept-section__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-3xl);
+}
+
+.dept-section__faculty-img {
+  width: 120px;
+  min-width: 120px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--red-200);
+  flex-shrink: 0;
+}
+
+.dept-section__faculty-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dept-section__faculty-icon {
+  width: 120px;
+  min-width: 120px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  background: var(--red-50);
+  border: 3px solid var(--red-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dept-section__faculty-icon svg {
+  width: 56px;
+  height: 56px;
+  color: var(--red);
+}
+
+.dept-section__intro {
+  flex: 1;
+}
+
+.dept-section__intro .section__subtitle {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--red);
+  margin-bottom: var(--space-sm);
+}
+
+.dept-section__intro .section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: var(--space-md);
+}
+
+.dept-section__intro .section__desc {
+  font-size: 0.95rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+  max-width: none;
+  margin: 0;
+}
+
+/* Department Cards Grid */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.dept-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.dept-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-base);
+}
+
+.dept-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.dept-card:hover::after {
+  transform: scaleX(1);
+}
+
+.dept-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: var(--red-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  transition: all var(--transition-base);
+}
+
+.dept-card:hover .dept-card__icon {
+  background: var(--red);
+}
+
+.dept-card__icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--red);
+  transition: color var(--transition-base);
+}
+
+.dept-card:hover .dept-card__icon svg {
+  color: var(--white);
+}
+
+.dept-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: var(--space-sm);
+  line-height: 1.3;
+}
+
+.dept-card__text {
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* Department section - Gray background cards should have white bg */
+.dept-section--gray .dept-card {
+  background: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dept-section__header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dept-section__intro .section__desc {
+    text-align: center;
+  }
+
+  .dept-grid {
+    grid-template-columns: 1fr;
+  }
 }
