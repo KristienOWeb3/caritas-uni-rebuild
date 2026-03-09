@@ -145,8 +145,8 @@ button {
 
 .header.scrolled {
   background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -432,6 +432,7 @@ button {
   align-items: center;
   gap: var(--space-sm);
   background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-full);
@@ -1918,9 +1919,9 @@ button {
 }
 
 .dept-section__faculty-img {
-  width: 120px;
-  min-width: 120px;
-  height: 120px;
+  width: 280px;
+  min-width: 280px;
+  height: 160px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 3px solid var(--red-200);
@@ -1931,6 +1932,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.dept-faculty-placeholder {
+  width: 100%;
+  height: 100%;
 }
 
 .dept-section__faculty-icon {
@@ -2058,6 +2064,62 @@ button {
   line-height: 1.3;
 }
 
+.dept-card__hod {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-top: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.dept-card__hod-img {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--red-50);
+  border: 2px solid var(--red-200);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dept-card__hod-img svg {
+  width: 28px;
+  height: 28px;
+  color: var(--red-200);
+}
+
+.dept-card__hod-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dept-card__hod-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dept-card__hod-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  line-height: 1.2;
+}
+
+.dept-card__hod-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  line-height: 1.3;
+}
+
 .dept-card__text {
   font-size: 0.85rem;
   color: var(--gray-600);
@@ -2070,11 +2132,87 @@ button {
 }
 
 /* Responsive */
+/* Dean of Faculty */
+.dept-section__dean {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--red-50);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--red);
+}
+
+.dept-section__dean-img {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--red-200);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dept-section__dean-img svg {
+  width: 32px;
+  height: 32px;
+  color: var(--red-200);
+}
+
+.dept-section__dean-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dept-section__dean-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dept-section__dean-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--red);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+
+.dept-section__dean-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  line-height: 1.3;
+}
+
+/* Faculty image + dean wrapper */
+.dept-section__faculty-col {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
 @media (max-width: 768px) {
   .dept-section__header {
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+
+  .dept-section__faculty-img {
+    width: 100%;
+    min-width: unset;
+    height: 180px;
+  }
+
+  .dept-section__dean {
+    justify-content: center;
   }
 
   .dept-section__intro .section__desc {
