@@ -2223,3 +2223,7 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+.mobile-nav__apply-btn {
+  margin-top: 1rem;
+}
