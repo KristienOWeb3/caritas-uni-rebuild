@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         },
         {
-            threshold: 0.15,
+            threshold: 0.02, // Lowered from 0.15 to ensure very tall elements trigger on scroll
             rootMargin: '0px 0px -40px 0px',
         }
     );
