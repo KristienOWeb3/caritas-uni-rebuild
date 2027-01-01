@@ -2337,3 +2337,25 @@ button {
 .anthem-lyrics p.bold {
   font-weight: bold;
 }
+
+/* ======================== UNOFFICIAL NOTE ======================== */
+/* Leaves room for the note, so it never covers the last line of the footer. */
+.footer {
+  padding-bottom: 56px;
+}
+
+.site-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  margin: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid var(--gray-600);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+}
